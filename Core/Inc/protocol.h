@@ -29,6 +29,7 @@ typedef enum: uint8_t {
 
 typedef union {
     struct {
+        uint8_t magic;
         uint8_t id;
 
         union {
@@ -54,8 +55,8 @@ typedef union {
 
 #pragma pack(pop)
 
-static int8_t calculate_packet_checksum(outbound_packet_t pck) {
-    return ((int8_t)0x7f) - pck.id - pck.raw_data[0] - pck.raw_data[1] - pck.raw_data[2];
+static int8_t calculate_packet_checksum(const outbound_packet_t pck) {
+    return 0x00 - pck.magic - pck.id - pck.raw_data[0] - pck.raw_data[1] - pck.raw_data[2];
 }
 
 #endif //BLP_GAMEPAD_1_PROTOCOL_H

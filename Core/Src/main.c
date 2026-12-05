@@ -60,30 +60,30 @@ static void MX_USART1_UART_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-uint16_t buttons, old_buttons;
+static uint16_t buttons, old_buttons;
 
-uint16_t col_pins[4] = {
+static uint16_t col_pins[4] = {
   GPIO_PIN_0,
   GPIO_PIN_1,
   GPIO_PIN_9,
   GPIO_PIN_10
 };
 
-uint16_t row_pins[4] = {
+static uint16_t row_pins[4] = {
   GPIO_PIN_1,
   GPIO_PIN_7,
   GPIO_PIN_6,
   GPIO_PIN_5,
 };
 
-GPIO_TypeDef* row_banks[4] = {
+static GPIO_TypeDef* row_banks[4] = {
   GPIOB,
   GPIOA,
   GPIOA,
   GPIOA,
 };
 
-key_t keymap[16] = {
+static key_t keymap[16] = {
   KEY_UNKNOWN,
   KEY_RIGHT,
   KEY_UNKNOWN,
@@ -137,6 +137,7 @@ int main(void)
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
   outbound_packet_t key;
+  key.magic = 0xAA;
   key.id = 0x01;
   /* USER CODE END 2 */
 
@@ -228,7 +229,6 @@ void SystemClock_Config(void)
 
 /**
   * @brief USART1 Initialization Function
-  * @param None
   * @retval None
   */
 static void MX_USART1_UART_Init(void)
@@ -279,7 +279,6 @@ static void MX_DMA_Init(void)
 
 /**
   * @brief GPIO Initialization Function
-  * @param None
   * @retval None
   */
 static void MX_GPIO_Init(void)
